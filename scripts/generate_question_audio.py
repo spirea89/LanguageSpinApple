@@ -76,7 +76,16 @@ def generate(text, voice, api_key, destination):
         with urllib.request.urlopen(request, timeout=120) as response:
             audio = response.read()
     except urllib.error.HTTPError as error:
-        raise RuntimeError(f"ElevenLabs returned HTTP {error.code}; check key permissions, voice access and quota.") from None
+        # Return only the provider's error description, never request headers/key.
+        detail = "Check key permissions, voice access and quota."
+        try:
+            payload = json.loads(error.read()).get("detail", {})
+            if isinstance(payload, dict):
+                detail = f"{payload.get('status', '')}: {payload.get('message', '')}"
+            detail = detail.replace(api_key, "[redacted]").replace("\n", " ")[:800]
+        except (ValueError, AttributeError):
+            pass
+        raise RuntimeError(f"ElevenLabs returned HTTP {error.code}: {detail}") from None
     except (urllib.error.URLError, TimeoutError):
         raise RuntimeError("Network failure. Check ElevenLabs generation history before retrying to avoid duplicate charges.") from None
     temp = destination.with_suffix(".mp3.part")
