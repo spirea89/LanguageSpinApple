@@ -49,10 +49,10 @@ struct ContentView: View {
             }
         }
         #endif
-        .alert(gameViewModel.t("annaUnavailableTitle"), isPresented: $gameViewModel.showAnnaUnavailable) {
+        .alert(gameViewModel.t("audioUnavailableTitle"), isPresented: $gameViewModel.showAudioUnavailable) {
             Button("OK", role: .cancel) { }
         } message: {
-            Text(gameViewModel.t("annaUnavailableMessage"))
+            Text(gameViewModel.t("audioUnavailableMessage"))
         }
     }
 

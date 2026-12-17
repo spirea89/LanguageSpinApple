@@ -29,12 +29,37 @@ struct GermanVoiceOption: Identifiable, Hashable {
 @MainActor
 final class SpeechService {
     private let synthesizer = AVSpeechSynthesizer()
+    private var player: AVAudioPlayer?
+    private struct AudioManifest: Decodable {
+        struct Recording: Decodable { let file: String }
+        let recordings: [String: Recording]
+    }
+    private lazy var recordings: [String: AudioManifest.Recording] = {
+        guard let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "Audio/de"),
+              let data = try? Data(contentsOf: url),
+              let manifest = try? JSONDecoder().decode(AudioManifest.self, from: data) else { return [:] }
+        return manifest.recordings
+    }()
     private var didConfigureSession = false
 
     @discardableResult
     func speakGerman(_ prompt: String) -> Bool {
         guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return true }
-        synthesizer.stopSpeaking(at: .immediate)
+        cancel()
+        configureAudioSessionIfNeeded()
+        if let filename = recordings[prompt]?.file,
+           let url = Bundle.main.url(forResource: filename, withExtension: nil, subdirectory: "Audio/de") {
+            do {
+                player = try AVAudioPlayer(contentsOf: url)
+                player?.prepareToPlay()
+                if player?.play() == true { return true }
+            } catch {
+                player = nil
+            }
+        }
+        // Locally edited questions can still be previewed during development.
+        // Release builds never call a speech service or substitute another voice.
+        #if DEBUG
         guard let voice = resolveVoice() else { return false }
         configureAudioSessionIfNeeded()
         let utterance = AVSpeechUtterance(string: prompt)
@@ -45,9 +70,14 @@ final class SpeechService {
         utterance.preUtteranceDelay = 0.12
         synthesizer.speak(utterance)
         return true
+        #else
+        return false
+        #endif
     }
 
     func cancel() {
+        player?.stop()
+        player = nil
         synthesizer.stopSpeaking(at: .immediate)
     }
 

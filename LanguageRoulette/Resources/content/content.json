@@ -388,14 +388,6 @@
       "en": "Edit labels in",
       "de": "Beschriftungen bearbeiten in"
     },
-    "annaUnavailableTitle": {
-      "en": "Anna voice needed",
-      "de": "Stimme Anna benötigt"
-    },
-    "annaUnavailableMessage": {
-      "en": "To hear questions, download the German voice Anna in iPhone or iPad Settings under Accessibility → Read & Speak (or Spoken Content) → Voices → German. You can keep playing without audio.",
-      "de": "Lade die deutsche Stimme Anna in den iPhone- oder iPad-Einstellungen unter Bedienungshilfen → Lesen & Sprechen (oder Gesprochene Inhalte) → Stimmen → Deutsch herunter. Du kannst ohne Ton weiterspielen."
-    },
     "helpPrivacy": {
       "en": "Help & Privacy",
       "de": "Hilfe & Datenschutz"
@@ -407,6 +399,14 @@
     "privacyLink": {
       "en": "Privacy policy",
       "de": "Datenschutzerklärung"
+    },
+    "audioUnavailableTitle": {
+      "en": "Audio unavailable",
+      "de": "Audio nicht verfügbar"
+    },
+    "audioUnavailableMessage": {
+      "en": "This question’s recording could not be played. You can continue using the question text.",
+      "de": "Die Aufnahme dieser Frage konnte nicht abgespielt werden. Du kannst mit dem Fragetext weiterspielen."
     }
   },
   "categories": [

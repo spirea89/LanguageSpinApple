@@ -6,6 +6,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E1E100001122334455660001 /* Audio in Resources */ = {isa = PBXBuildFile; fileRef = E1E100001122334455660002 /* Audio */; };
 		AABBCC001122334455667701 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AABBCC001122334455667702 /* PrivacyInfo.xcprivacy */; };
 		C42553084C334331ACE3EF81 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF9EA1D242D4981BE86443A /* ContentView.swift */; };
 		DB8A32BA64B54771BC8C2E4B /* LanguageRouletteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB18991E80248A98ED29839 /* LanguageRouletteApp.swift */; };
@@ -27,6 +28,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E1E100001122334455660002 /* Audio */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Audio; sourceTree = "<group>"; };
 		AABBCC001122334455667702 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		90F4FA2406D94F559356DF57 /* Language Roulette.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Language Roulette.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9FF9EA1D242D4981BE86443A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -72,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				C5F7A515C95D4FBEBF5DFAD4 /* content */,
+				E1E100001122334455660002 /* Audio */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -220,6 +223,7 @@
 				1155BB59F54744B799BD2A0B /* Assets.xcassets in Resources */,
 				AABBCC001122334455667701 /* PrivacyInfo.xcprivacy in Resources */,
 				7DC91187065C42F8B8BB6280 /* content.json in Resources */,
+				E1E100001122334455660001 /* Audio in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

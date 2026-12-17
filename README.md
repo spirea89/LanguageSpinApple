@@ -82,7 +82,7 @@ Run `python3 admin/dev-server.py` (or `node admin/dev-server.cjs`) and open http
 
 The in-app Configure editor is available only in **Debug** builds (Xcode Run). **Release** builds, including TestFlight and App Store archives, exclude the editor and load only bundled content, ignoring on-device development overrides. The language switcher and game setup remain available to everyone.
 
-Speech uses only Anna, selecting her best installed quality automatically. Older saved voice selections are ignored. If Anna is unavailable, the game explains how to download her in Accessibility voice settings and remains playable without audio.
+Release builds play bundled German MP3 recordings generated once with ElevenLabs. No runtime speech API or API key is used. Debug builds can preview unrecorded local questions with installed Apple Anna. See [audio generation setup](scripts/README-audio.md) for the GitHub secret, workflow, caching, and recovery instructions.
 
 The separate web admin remains a development tool; saving to GitHub requires a repository write token.
 

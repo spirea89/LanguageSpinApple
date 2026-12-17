@@ -24,3 +24,9 @@ Carthage/Build/
 admin/__pycache__/
 __pycache__/
 *.pyc
+
+# Local credentials (never included in the app or repository)
+.env
+.env.*
+!.env.example
+*.mp3.part

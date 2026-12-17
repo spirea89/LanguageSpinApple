@@ -1,0 +1,84 @@
+name: Generate German question audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_id:
+        description: ElevenLabs German voice ID
+        required: true
+        type: string
+      limit:
+        description: New recordings (3 for a sample, 0 for all missing)
+        required: true
+        default: '3'
+        type: string
+      max_characters:
+        description: Maximum total text characters to generate in this run
+        required: true
+        default: '15000'
+        type: string
+      dry_run:
+        description: Only count missing recordings; spend no credits
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: german-question-audio
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install audio validation tool
+        if: ${{ !inputs.dry_run }}
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate only missing recordings
+        id: generate
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICE_ID: ${{ inputs.voice_id }}
+          CLIP_LIMIT: ${{ inputs.limit }}
+          CHARACTER_LIMIT: ${{ inputs.max_characters }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--voice-id "$VOICE_ID" --limit "$CLIP_LIMIT" --max-characters "$CHARACTER_LIMIT")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python3 scripts/generate_question_audio.py "${args[@]}"
+      - name: Preserve generated audio as a downloadable backup
+        if: ${{ !inputs.dry_run && always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: german-question-audio
+          path: |
+            LanguageRoulette/Resources/Audio/de/*.mp3
+            LanguageRoulette/Resources/Audio/de/manifest.json
+          retention-days: 30
+      - name: Commit completed recordings, even if a later request failed
+        if: ${{ !inputs.dry_run && always() }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add LanguageRoulette/Resources/Audio/de/manifest.json
+          git add 'LanguageRoulette/Resources/Audio/de/*.mp3' 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Add cached German question recordings'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Report generation failure
+        if: steps.generate.outcome == 'failure'
+        run: |
+          echo 'Generation stopped. Completed recordings have been preserved; inspect the generation step.'
+          exit 1
