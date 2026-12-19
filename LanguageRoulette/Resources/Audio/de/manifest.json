@@ -1,4 +1,21 @@
 {
   "version": 1,
-  "recordings": {}
+  "recordings": {
+    "Wie hast du geschlafen?": {
+      "file": "710d924b3c534fbfa35db06635ab035ed80fe67e97f057feef7aa6e88349fa1a.mp3",
+      "sha256": "008af7c72335a0c47d2a8269d994bb055f45f6137d23ce7a3d86d60cd7b45994",
+      "generation": {
+        "text": "Wie hast du geschlafen?",
+        "voice_id": "5KvpaGteYkNayiswuX2h",
+        "model_id": "eleven_multilingual_v2",
+        "output_format": "mp3_44100_128",
+        "voice_settings": {
+          "stability": 0.5,
+          "similarity_boost": 0.75,
+          "style": 0.0,
+          "use_speaker_boost": true
+        }
+      }
+    }
+  }
 }
